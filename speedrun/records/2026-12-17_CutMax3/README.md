@@ -24,9 +24,14 @@ The raw runs are in `dev_logs/`. The constants are in
 [configs.json](../../../python/perseus/configs/model/approximation/gpt2_base_n32_kc16r_cmfl_lhs2_mflp_gn_ab_cm3/configs.json)
 and `cutmax.json`.
 
-## What is not in this commit
+## Measured plan
 
-The stage-13 placement stayed on the retained disk of Vast instance 66469608
-(`bootstrap_placements/wk_cm3/block_13_placement.json`). The host had no
-capacity to start, so that file could not be copied. `DECODE_PLAN` still
-points at the 4-round plan.
+To use this development variant, pass `--plan bootstrap_placements/wk_cm3`
+to the Decode-8 server. The [plan metadata](../../../bootstrap_placements/wk_cm3/PLAN_CMD.txt)
+was reconstructed from the base runtime settings and the three-round
+configuration. The default `DECODE_PLAN` remains the four-round plan.
+
+All 15 placement JSON files match the SHA-256 hashes from the timing host.
+The only difference from the four-round placements is
+[block 13](../../../bootstrap_placements/wk_cm3/block_13_placement.json)
+(SHA-256 `cbe56b503fe300c5ecf557408106c28230f52c1651877f97c6720edfb3048c07`).
